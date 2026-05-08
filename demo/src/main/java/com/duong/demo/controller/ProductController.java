@@ -50,7 +50,18 @@ public class ProductController {
     public List<Product> filterByCategoryName(@RequestParam(name = "name") String name) {
         return productService.filterByCategoryName(name);
     }
-//    {
+    // http://localhost:8080/api/products/most-expensive
+    @GetMapping("/most-expensive")
+    public Product findMostExpensive() {
+        return productService.findMostExpensive();
+    }
+    // http://localhost:8080/api/product/latest
+    @GetMapping("/latest")
+    public List<Product> findTop3Newest() {
+        return productService.findTop3Newest();
+    }
+
+//   {
 //        "name": "iPhone 15 Pro",
 //            "price": 25000000,
 //            "description": "Điện thoại Apple chính hãng",

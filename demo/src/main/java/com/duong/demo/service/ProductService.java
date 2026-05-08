@@ -37,4 +37,10 @@ public class ProductService {
     public List<Product> filterByCategoryName(String name) {
         return productRepository.findByCategory_NameContaining(name);
     }
+    public Product findMostExpensive() {
+        return productRepository.finfMostExpensiveProduct();
+    }
+    public List<Product> findTop3Newest() {
+        return productRepository.findTop3Newest();
+    }
 }
